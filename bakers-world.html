@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baker’s World, Makarpura</title>
+<meta name="claude:search" content="Baker’s World is a family cloud bakery website for Makarpura, Vadodara. Visitors pick cakes, cupcakes, brownies and hampers, enter delivery details and send the order as a pre-typed WhatsApp message. It has a wine and gold design, a birthday discount, ordering steps and common questions.">
+<script>
+/* ========== EDIT YOUR MENU HERE ==========
+   One item per line:  ["Name", "Size", price],
+   Keep the quotes, brackets and commas. Write the price as a number, without ₹.
+   To remove an item, delete its line. To add one, copy a line and change it.
+   Save the file and open it again to check. */
+const MENU = [
+  ["Chocolate truffle cake", "½ kg", 450],
+  ["Black forest cake", "½ kg", 420],
+  ["Pineapple cake", "½ kg", 380],
+  ["Cupcakes", "box of 6", 300],
+  ["Brownies", "box of 6", 360],
+  ["Gift hamper", "assorted", 600],
+];
+// Line shown above the menu. Change it once your real prices are in.
+const MENU_NOTE = "Sample menu and prices. The final price is confirmed on WhatsApp.";
+// WhatsApp number with country code, digits only
+const PHONE = "918638048081";
+/* ========== END OF MENU SETTINGS ========== */
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@400;600&display=swap">
+<style>
+:root{--bg:#fbf6f4;--card:#fff;--ink:#2b1520;--mute:#765a66;--line:#e8d5c8;--acc:#6e1839;--on:#fff6ea;--wine:#3a0c22;--gold:#d8b46a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170a11;--card:#241019;--ink:#f6e9e4;--mute:#bfa3ad;--line:#4a2a37;--acc:#e3c07c;--on:#2a0a18;--wine:#300a1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#170a11;--card:#241019;--ink:#f6e9e4;--mute:#bfa3ad;--line:#4a2a37;--acc:#e3c07c;--on:#2a0a18;--wine:#300a1d;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Jost,system-ui,sans-serif;padding-bottom:96px}
+.wrap{max-width:640px;margin:auto;padding:0 20px}
+h1,h2,h3,.name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}
+h2{font-size:2.1rem;text-align:center;margin:56px 0 18px}
+h2::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin:10px auto 0}
+a{color:var(--acc)}
+.hero{background:var(--wine);color:#f8eadf;text-align:center;padding:20px 20px 40px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:28px}
+nav a{color:var(--gold);text-decoration:none}
+.arch{max-width:440px;margin:auto;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;border-radius:220px 220px 6px 6px;padding:64px 24px 34px}
+.brand{font:italic 600 1.7rem "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0}
+h1{font-size:clamp(2.6rem,11vw,3.9rem);margin:8px 0 14px}
+.btn{display:inline-block;border:0;border-radius:4px;background:var(--acc);color:var(--on);padding:13px 24px;font:600 1rem Jost,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.hero .btn{background:var(--gold);color:#3a0c22}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.note,small{display:block;color:var(--mute)}
+.note{text-align:center}
+.item{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item .t{flex:1}
+.name{display:block;font-size:1.45rem}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--ink);font-size:1.25rem;cursor:pointer}
+.qty b{min-width:16px;text-align:center}
+.offer{margin-top:56px;background:var(--wine);color:#f8eadf;text-align:center;padding:2px 22px 14px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px}
+.offer h2{margin-top:22px;color:var(--gold)}
+form{color:var(--ink);text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 18px 20px}
+label{display:block;margin-top:14px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+pre{white-space:pre-wrap;font:inherit;background:var(--bg);border-left:2px solid var(--gold);padding:12px}
+#send{display:block}
+#err{color:var(--acc);font-weight:600;min-height:1.5em}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer}
+.center{text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-top:1px solid var(--gold);padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px))}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav><a href="#menu">Menu</a><a href="#offer">Birthday offer</a><a href="#order">Order</a><a href="#info">Info</a></nav>
+  <div class="arch">
+    <p class="brand">Baker’s World</p>
+    <h1>Cakes made by Mom, for your sweetest days</h1>
+    <p>A 100% vegetarian family cloud bakery in Makarpura, Vadodara.</p>
+    <a class="btn" href="#offer">Add your birthday</a> <a class="btn" href="#menu">See the menu</a>
+  </div>
+</header>
+<main class="wrap">
+  <h2 id="menu">Our menu</h2>
+  <small class="note" id="note-line"></small>
+  <div id="list"></div>
+
+  <section class="offer" id="offer">
+    <h2>Your birthday treat</h2>
+    <p>Add your birthday and details. On your birthday, get 10% off a freshly baked homemade cake, plus free goodies.</p>
+    <form id="bf">
+      <label>Your name<input id="bn" required></label>
+      <label>Mobile number (10 digits)<input id="bt" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label>
+      <label>Birth date<input id="bd" type="date" required></label>
+      <p><a class="btn" id="bsend" target="_blank" rel="noopener">Send my birthday to Bakery Home</a></p>
+    </form>
+  </section>
+
+  <h2 id="order">Your order</h2>
+  <form id="f">
+    <label>Your name<input id="name" required autocomplete="name"></label>
+    <label>Mobile number (10 digits)<input id="tel" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label>
+    <label>Delivery date<input id="date" type="date" required></label>
+    <label>Delivery time<select id="slot"><option>10 am to 1 pm</option><option>1 pm to 4 pm</option><option>4 pm to 8 pm</option></select></label>
+    
+    <label>Message on the cake (optional)<input id="msg" maxlength="60"></label>
+    <label>Full address and area<textarea id="addr" rows="3" required></textarea></label>
+    <label>Your birthday (optional)<input id="bday" type="date"></label>
+    <label>Design or other requests (optional)<textarea id="note" rows="2"></textarea></label>
+    <h3>Your message to us</h3>
+    <pre id="preview"></pre>
+    <p id="err" role="alert"></p>
+    <a class="btn" id="send" target="_blank" rel="noopener">Send Order To Bakery Home</a>
+    <small>WhatsApp opens with your order typed. Press send there to place it.</small>
+  </form>
+
+  <h2 id="info">How ordering works</h2>
+  <ol>
+    <li>Choose your items.</li>
+    <li>Fill in the delivery details.</li>
+    <li>Send the message on WhatsApp. We reply to confirm your order, price, delivery charge and payment.</li>
+  </ol>
+  <details><summary>How early should I order?</summary><p>At least one day ahead.</p></details>
+  <details><summary>Where do you deliver?</summary><p>In Vadodara. We confirm your area and delivery charge on WhatsApp.</p></details>
+  <details><summary>Can I ask for a custom design?</summary><p>Yes, describe it in the requests box and we’ll confirm if we can make it.</p></details>
+  <details><summary>How do I pay?</summary><p>We share the payment options when we confirm your order.</p></details>
+
+  <h2>Find us</h2>
+  <p class="center">Shree Niwas, C-203, Makarpura, Vadodara 390014<br><a href="tel:+918638048081">+91 86380 48081</a><br><a id="chat" target="_blank" rel="noopener">Ask us a question on WhatsApp</a></p>
+</main>
+<div class="bar"><b id="total"></b><a class="btn" href="#order">Order details</a></div>
+<script>
+const $ = id => document.getElementById(id);
+const qty = MENU.map(() => 0);
+const wa = text => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+const dmy = d => d.split("-").reverse().join("-");
+
+$("note-line").textContent = MENU_NOTE;
+$("list").innerHTML = MENU.map((m,i) => `<div class="item"><span class="t"><span class="name">${m[0]}</span><small>${m[1]}, ₹${m[2]}</small></span><span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Remove one ${m[0]}">−</button><b id="q${i}">0</b><button type="button" data-i="${i}" data-d="1" aria-label="Add one ${m[0]}">+</button></span></div>`).join("");
+
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+$("date").min = tomorrow.toLocaleDateString("en-CA");
+$("bday").max = new Date().toLocaleDateString("en-CA");
+
+function update(){
+  const v = id => $(id).value.trim();
+  const items = MENU.map((m,i) => qty[i] ? `• ${m[0]} (${m[1]}) × ${qty[i]} = ₹${m[2]*qty[i]}` : "").filter(Boolean);
+  const sub = MENU.reduce((s,m,i) => s + m[2]*qty[i], 0);
+  const birthday = v("bday") && v("date") && v("bday").slice(5) === v("date").slice(5);
+  const off = birthday ? Math.round(sub * 0.1) : 0;
+  const lines = ["Hello Baker’s World! I’d like to place an order.", "", ...items, ""];
+  if (birthday) lines.push(`Birthday discount (10%): −₹${off}`, "Free birthday goodies please 🎂");
+  lines.push(`Total: ₹${sub - off} + delivery`, "",
+    `Name: ${v("name")}`, `Mobile: ${v("tel")}`,
+    `Delivery: ${v("date") ? dmy(v("date")) : ""}, ${v("slot")}`,
+    `Address: ${v("addr")}`);
+  if (v("msg")) lines.push(`Message on cake: ${v("msg")}`);
+  if (v("bday")) lines.push(`My birthday: ${dmy(v("bday"))}`);
+  if (v("note")) lines.push(`Requests: ${v("note")}`);
+  const text = lines.join("\n");
+  $("preview").textContent = text;
+  $("send").href = wa(text);
+  $("total").textContent = "Total ₹" + (sub - off) + (birthday ? " (birthday price)" : "");
+  $("err").textContent = "";
+}
+
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const i = +b.dataset.i;
+  qty[i] = Math.max(0, qty[i] + +b.dataset.d);
+  $("q" + i).textContent = qty[i];
+  update();
+});
+$("f").addEventListener("input", update);
+$("f").addEventListener("submit", e => e.preventDefault());
+$("send").addEventListener("click", e => {
+  update();
+  if (!qty.some(Boolean)) {
+    e.preventDefault();
+    $("err").textContent = "Add at least one item from the menu.";
+  } else if (!$("f").reportValidity()) {
+    e.preventDefault();
+    $("err").textContent = "Fill in the highlighted detail, then send.";
+  }
+});
+$("chat").href = wa("Hello Baker’s World! I have a question.");
+function birthdayLink(){
+  const d = $("bd").value;
+  $("bsend").href = wa(`Hello Baker’s World! Please save my birthday.\nName: ${$("bn").value.trim()}\nMobile: ${$("bt").value}\nBirth date: ${d ? dmy(d) : ""}`);
+}
+$("bd").max = new Date().toLocaleDateString("en-CA");
+$("bf").addEventListener("input", birthdayLink);
+$("bf").addEventListener("submit", e => e.preventDefault());
+$("bsend").addEventListener("click", e => { birthdayLink(); if (!$("bf").reportValidity()) e.preventDefault(); });
+birthdayLink();
+update();
+</script>
+</body>
+</html>
